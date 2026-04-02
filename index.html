@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Momentum ML — Nairobi Chapter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #080808;
+      --bg-card:   #0f0f0f;
+      --bg-input:  #141414;
+      --border:    rgba(255,255,255,0.08);
+      --border-focus: rgba(255,255,255,0.25);
+      --text:      #f0f0f0;
+      --muted:     #888;
+      --accent:    #e8b84b;
+      --accent-dim: rgba(232,184,75,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .nav-cta:hover { border-color: var(--border-focus); background: rgba(255,255,255,0.04); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 180px 48px 120px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(232,184,75,0.3);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 32px;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), #f5d47a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      padding: 11px 24px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 20px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--border-focus); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .stat {
+      padding: 32px 28px;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-value .accent { color: var(--accent); }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 96px 48px;
+    }
+
+    .section-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .section-body {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 48px;
+    }
+
+    /* ── ABOUT ── */
+    #about .section-body { max-width: 680px; }
+
+    /* ── PROGRAM ── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: rgba(255,255,255,0.15); }
+
+    .card-icon {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-item:hover { background: rgba(255,255,255,0.02); }
+
+    .tl-month {
+      min-width: 80px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding-top: 2px;
+    }
+
+    .tl-text {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .tl-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .contact-left .section-body { margin-bottom: 0; }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .detail-icon {
+      width: 30px; height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* FORM */
+    form { display: flex; flex-direction: column; gap: 14px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: #444; }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--border-focus);
+    }
+
+    textarea { resize: vertical; min-height: 110px; }
+
+    select option { background: #1a1a1a; }
+
+    .form-submit {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .form-submit:hover { opacity: 0.88; }
+    .form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .form-note {
+      font-size: 12px;
+      color: #444;
+      text-align: center;
+    }
+
+    .form-message {
+      padding: 12px 16px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      display: none;
+    }
+    .form-message.success {
+      background: rgba(60,180,80,0.1);
+      border: 1px solid rgba(60,180,80,0.25);
+      color: #5ed87e;
+      display: block;
+    }
+    .form-message.error {
+      background: rgba(220,60,60,0.1);
+      border: 1px solid rgba(220,60,60,0.25);
+      color: #f07070;
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      max-width: 100%;
+    }
+
+    .footer-left {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-right {
+      font-size: 13px;
+      color: #333;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      nav { padding: 16px 24px; }
+      .hero { padding: 140px 24px 80px; }
+      section { padding: 72px 24px; }
+      footer { padding: 32px 24px; }
+      .stats { border-radius: 8px; }
+      .stat { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-dot"></span>
+    Momentum ML
+  </a>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="badge">
+    <span class="badge-dot"></span>
+    Coming August 2026 · Nairobi, Kenya
+  </div>
+  <h1>Machine learning,<br /><span>built in Nairobi.</span></h1>
+  <p class="hero-sub">
+    An immersive, fully-funded 10-day program bringing cutting-edge AI education
+    to the next generation of Kenyan high school students — zero prerequisites, maximum ambition.
+  </p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Express interest</a>
+    <a href="#about" class="btn-ghost">Learn more →</a>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- ── STATS ── -->
+<div style="padding: 48px 48px;">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">10<span class="accent"> days</span></div>
+      <div class="stat-label">Intensive in-person program</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">10</div>
+      <div class="stat-label">Selected students, 50/50 gender split</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">100<span class="accent">%</span></div>
+      <div class="stat-label">Free — food, housing & compute included</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value"><span class="accent">Aug</span> '26</div>
+      <div class="stat-label">First cohort launches</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">About the program</div>
+    <h2 class="section-title">Inspired by MIT. Built for Nairobi.</h2>
+    <p class="section-body">
+      Momentum ML is directly inspired by <em>Momentum</em> at MIT — an in-person machine learning
+      program for Boston high schoolers taught by MIT researchers. We're bringing the same ethos to Kenya:
+      world-class AI education, completely free, for bright students who wouldn't otherwise get access.
+      <br /><br />
+      Students will leave able to model real problems as AI problems, train and deploy full AI-native
+      applications, and — ideally — start building solutions to the local challenges they know best.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">&#127979;</div>
+        <div class="card-title">Theory & Foundations</div>
+        <div class="card-desc">Linear algebra, backpropagation, optimization, and scaling laws — taught rigorously with daily lab sessions to cement understanding.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#9881;</div>
+        <div class="card-title">Build from Scratch</div>
+        <div class="card-desc">Students implement neural networks, transformers, and CNNs from first principles — not just API calls.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#127942;</div>
+        <div class="card-title">Hackathon Weekend</div>
+        <div class="card-desc">A two-day Kaggle-style competition with real data, real prizes, and real pressure — a taste of the global AI landscape.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#127758;</div>
+        <div class="card-title">Local Problem, Global Craft</div>
+        <div class="card-desc">Each student ideates, builds, and presents an AI solution to a local problem they care about — mentored one-on-one.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#127908;</div>
+        <div class="card-title">World-Class Speakers</div>
+        <div class="card-desc">Talks from researchers and practitioners in CV, NLP, robotics, and AI systems — from MIT labs to Nairobi startups.</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#128640;</div>
+        <div class="card-title">Long-Term Support</div>
+        <div class="card-desc">College application help, job referrals, investor intros, newsletters, and a lifelong alumni community.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── TIMELINE ── -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="section-tag">Timeline</div>
+    <h2 class="section-title">Program calendar</h2>
+    <p class="section-body">Key milestones toward the inaugural August 2026 cohort.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="tl-month">Apr 2026</div>
+        <div>
+          <div class="tl-text">Student admissions open</div>
+          <div class="tl-sub">April break / second term midterm window</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-month">May 2026</div>
+        <div>
+          <div class="tl-text">Mentors finalized</div>
+          <div class="tl-sub">10 mentors selected (one per student)</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-month">Jun 2026</div>
+        <div>
+          <div class="tl-text">Curriculum familiarization</div>
+          <div class="tl-sub">Mentors and instructors align on syllabus</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-month">Jul 2026</div>
+        <div>
+          <div class="tl-text">Logistics locked</div>
+          <div class="tl-sub">Housing, food, and transportation confirmed</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-month">Aug 2026</div>
+        <div>
+          <div class="tl-text">Program runs — first cohort</div>
+          <div class="tl-sub">~10 days in-person · Location TBD (Alliance Resource Center a candidate)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="section-tag">Get in touch</div>
+        <h2 class="section-title">Interested in<br />Momentum ML?</h2>
+        <p class="section-body">
+          Whether you're a prospective student, potential mentor, sponsor, or partner —
+          we'd love to hear from you. Fill in the form and we'll get back to you.
+        </p>
+
+        <div class="detail-row">
+          <div class="detail-icon">&#9993;</div>
+          eddy.ogola1@gmail.com
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">&#127968;</div>
+          Nairobi, Kenya
+        </div>
+        <div class="detail-row">
+          <div class="detail-icon">&#128197;</div>
+          First cohort · August 2026
+        </div>
+      </div>
+
+      <div class="contact-right">
+        <!-- Replace ACTION_URL below with your Formspree endpoint, e.g. https://formspree.io/f/xyzabcde -->
+        <form id="contact-form" action="https://formspree.io/f/xgoplado" method="POST">
+          <input type="hidden" name="_replyto" value="eddy.ogola1@gmail.com" />
+          <input type="hidden" name="_subject" value="Momentum ML Nairobi — Contact Form" />
+
+          <div class="form-row">
+            <div>
+              <label for="first">First name</label>
+              <input type="text" id="first" name="first_name" placeholder="Amina" required />
+            </div>
+            <div>
+              <label for="last">Last name</label>
+              <input type="text" id="last" name="last_name" placeholder="Wanjiku" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div>
+            <label for="role">I am a…</label>
+            <select id="role" name="role" required>
+              <option value="" disabled selected>Select your role</option>
+              <option value="student">Prospective student</option>
+              <option value="mentor">Potential mentor / instructor</option>
+              <option value="sponsor">Sponsor / funder</option>
+              <option value="partner">Institutional partner</option>
+              <option value="parent">Parent / guardian</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us a little about yourself and how you'd like to be involved…" required></textarea>
+          </div>
+
+          <div id="form-msg" class="form-message"></div>
+
+          <button type="submit" class="form-submit" id="submit-btn">
+            Send message
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <p class="form-note">We read every message and reply within a few days.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-left">
+    &copy; 2026 Momentum ML Nairobi Chapter &mdash; by Eddy Ogola
+  </div>
+  <div class="footer-right">
+    August 2026 · Nairobi, Kenya
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('contact-form');
+  const msg  = document.getElementById('form-msg');
+  const btn  = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    msg.className = 'form-message';
+    msg.textContent = '';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        msg.className = 'form-message success';
+        msg.textContent = "Message sent — we'll be in touch soon!";
+        form.reset();
+      } else {
+        const data = await res.json();
+        throw new Error(data?.errors?.map(e => e.message).join(', ') || 'Submission failed');
+      }
+    } catch (err) {
+      msg.className = 'form-message error';
+      msg.textContent = 'Something went wrong. Please email us directly at eddy.ogola1@gmail.com';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = 'Send message <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+    }
+  });
+</script>
+</body>
+</html>
